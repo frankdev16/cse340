@@ -36,7 +36,8 @@ import {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showUsersPage
 } from './controllers/users.js';
 
 const router = express.Router();
@@ -74,6 +75,9 @@ router.post('/edit-project/:id', requireRole('admin'), projectValidation, proces
 
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), categoryValidation, processEditCategoryForm);
+
+// Admin-only users list route
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 // User auth routes
 router.get('/register', showUserRegistrationForm);
