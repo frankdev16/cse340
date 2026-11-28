@@ -36,5 +36,8 @@
                         <% } %>
                 <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
     </main>
+    <% if (user && user.role_name==='admin' ) { %>
+        <p><a href="/edit-organization/<%= organization.organization_id %>">Edit Organization</a></p>
+    <% } %>
 
     <%- include('partials/footer') %>

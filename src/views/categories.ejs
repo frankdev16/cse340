@@ -17,4 +17,7 @@
         </ul>
         <p><a href="/new-category">Add New Category</a></p>
     </main>
+    <% if (user && user.role_name==='admin' ) { %>
+        <p><a href="/new-category">Add New Category</a></p>
+    <% } %>
     <%- include('partials/footer') %>
