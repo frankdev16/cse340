@@ -11,6 +11,33 @@
         <p>Username: <%= email %>
         </p>
 
+        <section class="volunteered-projects">
+            <h3>My Volunteered Projects</h3>
+            <% if (volunteeredProjects && volunteeredProjects.length> 0) { %>
+                <ul>
+                    <% volunteeredProjects.forEach(item=> { %>
+                        <li>
+                            <a href="/project/<%= item.project_id %>">
+                                <strong>
+                                    <%= item.title %>
+                                </strong>
+                            </a>
+                            <span> - <%= item.organization_name %></span>
+                            <span> (<%= new Date(item.date).toDateString() %>)</span>
+
+                            <form action="/project/<%= item.project_id %>/unvolunteer" method="POST"
+                                style="display: inline;">
+                                <input type="hidden" name="redirectTo" value="/dashboard">
+                                <button type="submit">Remove Volunteer</button>
+                            </form>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } else { %>
+                    <p>You have not volunteered for any projects yet.</p>
+                    <% } %>
+        </section>
+
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/users">View Registered Users</a></p>
             <% } %>

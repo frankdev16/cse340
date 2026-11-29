@@ -3,7 +3,10 @@ import {
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteering
 } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
@@ -57,9 +60,44 @@ const showProjectDetailsPage = async (req, res, next) => {
 
         const categories = await getCategoriesByProjectId(projectId);
 
+        let isVolunteering = false;
+        if (req.session && req.session.user) {
+            isVolunteering = await isUserVolunteering(req.session.user.user_id, projectId);
+        }
+
         const title = project.title;
 
-        res.render('project', { title, project, categories });
+        res.render('project', { title, project, categories, isVolunteering });
+    } catch (err) {
+        next(err);
+    }
+};
+
+const volunteerForProject = async (req, res, next) => {
+    try {
+        const projectId = req.params.id;
+        const userId = req.session.user.user_id;
+
+        await addVolunteer(userId, projectId);
+
+        req.flash('success', 'You are now volunteering for this project!');
+        const redirectTo = req.body.redirectTo || `/project/${projectId}`;
+        res.redirect(redirectTo);
+    } catch (err) {
+        next(err);
+    }
+};
+
+const unvolunteerFromProject = async (req, res, next) => {
+    try {
+        const projectId = req.params.id;
+        const userId = req.session.user.user_id;
+
+        await removeVolunteer(userId, projectId);
+
+        req.flash('success', 'You have been removed as a volunteer from this project.');
+        const redirectTo = req.body.redirectTo || `/project/${projectId}`;
+        res.redirect(redirectTo);
     } catch (err) {
         next(err);
     }
@@ -147,6 +185,8 @@ const processEditProjectForm = async (req, res) => {
 export {
     showProjectsPage,
     showProjectDetailsPage,
+    volunteerForProject,
+    unvolunteerFromProject,
     processNewProjectForm,
     showNewProjectForm,
     showEditProjectForm,

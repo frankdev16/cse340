@@ -12,6 +12,8 @@ import { showHomePage } from './controllers/index.js';
 import {
     showProjectsPage,
     showProjectDetailsPage,
+    volunteerForProject,
+    unvolunteerFromProject,
     showNewProjectForm,
     processNewProjectForm,
     projectValidation,
@@ -50,6 +52,8 @@ router.get('/categories', showCategoriesPage);
 
 // Protected user routes
 router.get('/dashboard', requireLogin, showDashboard);
+router.post('/project/:id/volunteer', requireLogin, volunteerForProject);
+router.post('/project/:id/unvolunteer', requireLogin, unvolunteerFromProject);
 
 // Admin-only create routes
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);

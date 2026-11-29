@@ -42,7 +42,7 @@ CREATE TABLE project (
         REFERENCES organization(organization_id)
 );
 
--- Insert 15 sample projects (5 for each of the 3 organizations)
+-- Insert 15 sample projects (5 for each of your 3 organizations)
 INSERT INTO project (organization_id, title, description, location, date)
 VALUES 
 -- Projects for BrightFuture Builders (ID 1)
@@ -104,7 +104,7 @@ CREATE TABLE project_category (
         ON DELETE CASCADE
 );
 
--- Link projects to categories (Mapping the 15 projects)
+-- Link projects to categories (Mapping your 15 projects)
 INSERT INTO project_category (project_id, category_id) 
 VALUES 
 -- BrightFuture Builders Projects (IDs 1-5) -> Construction & Repair (ID 1)
@@ -146,4 +146,14 @@ FROM users u
 JOIN roles r ON u.role_id = r.role_id;
 
 -- Delete the test user
--- DELETE FROM users WHERE email = 'test@example.com';
+DELETE FROM users WHERE email = 'test@example.com';
+
+SELECT user_id, name, email, password_hash, role_id, created_at FROM users ORDER BY user_id DESC;
+
+UPDATE users
+SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
+WHERE email = 'admin@example.com';
+
+SELECT u.user_id, u.name, u.email, r.role_name
+FROM users u
+JOIN roles r ON u.role_id = r.role_id;

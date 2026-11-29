@@ -38,10 +38,27 @@
             <% } else { %>
                 <p>No category tags for this project.</p>
                 <% } %>
-            <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+
+                    <% if (user) { %>
+                        <section class="volunteer-section">
+                            <h3>Volunteer</h3>
+                            <% if (isVolunteering) { %>
+                                <p>You are volunteering for this project.</p>
+                                <form action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                                    <button type="submit">Remove Me as Volunteer</button>
+                                </form>
+                                <% } else { %>
+                                    <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                                        <button type="submit">Volunteer for This Project</button>
+                                    </form>
+                                    <% } %>
+                        </section>
+                        <% } %>
+
+                            <% if (user && user.role_name==='admin' ) { %>
+                                <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+                                <p><a href="/project/<%= project.project_id %>/categories">Edit Project Categories</a>
+                                </p>
+                            <% } %>
     </main>
-    <% if (user && user.role_name==='admin' ) { %>
-        <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-        <p><a href="/project/<%= project.project_id %>/categories">Edit Project Categories</a></p>
-    <% } %>
     <%- include('partials/footer') %>
