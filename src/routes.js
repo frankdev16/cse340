@@ -27,7 +27,9 @@ import {
     processNewCategoryForm,
     showEditCategoryForm,
     processEditCategoryForm,
-    categoryValidation
+    categoryValidation,
+    showAssignProjectCategoriesForm,
+    processAssignProjectCategoriesForm
 } from './controllers/categories.js';
 import { testErrorPage } from './controllers/errors.js';
 import {
@@ -79,6 +81,9 @@ router.post('/edit-project/:id', requireRole('admin'), projectValidation, proces
 
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), categoryValidation, processEditCategoryForm);
+
+router.get('/project/:id/categories', requireRole('admin'), showAssignProjectCategoriesForm);
+router.post('/project/:id/categories', requireRole('admin'), processAssignProjectCategoriesForm);
 
 // Admin-only users list route
 router.get('/users', requireLogin, requireRole('admin'), showUsersPage);

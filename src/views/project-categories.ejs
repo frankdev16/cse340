@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+        <p><strong>Project:</strong>
+            <%= project.title %>
+        </p>
+
+        <form action="/project/<%= project.project_id %>/categories" method="POST">
+            <% if (allCategories && allCategories.length> 0) { %>
+                <ul>
+                    <% allCategories.forEach(category=> { %>
+                        <li>
+                            <label>
+                                <input type="checkbox" name="categoryIds" value="<%= category.category_id %>"
+                                    <%=assignedCategoryIds.includes(Number(category.category_id)) ? 'checked' : '' %>
+                                >
+                                <%= category.name %>
+                            </label>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } else { %>
+                    <p>No categories available.</p>
+                    <% } %>
+
+                        <button type="submit">Save Categories</button>
+        </form>
+
+        <p><a href="/project/<%= project.project_id %>">Back to Project Details</a></p>
+    </main>
+
+    <%- include('partials/footer') %>

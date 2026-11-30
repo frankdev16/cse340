@@ -84,11 +84,27 @@ const updateCategory = async (categoryId, name) => {
     return result.rows[0].category_id;
 };
 
+const updateProjectCategories = async (projectId, categoryIds) => {
+    await db.query('DELETE FROM project_category WHERE project_id = $1;', [projectId]);
+
+    for (const categoryId of categoryIds) {
+        await db.query(
+            'INSERT INTO project_category (project_id, category_id) VALUES ($1, $2);',
+            [projectId, categoryId]
+        );
+    }
+
+    if (process.env.ENABLE_SQL_LOGGING === 'true') {
+        console.log('Updated categories for project ID:', projectId);
+    }
+};
+
 export {
     getAllCategories,
     getCategoryDetails,
     getCategoriesByProjectId,
     getProjectsByCategoryId,
     createCategory,
-    updateCategory
+    updateCategory,
+    updateProjectCategories
 };

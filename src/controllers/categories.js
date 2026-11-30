@@ -1,10 +1,13 @@
 import {
     getAllCategories,
     getCategoryDetails,
+    getCategoriesByProjectId,
     getProjectsByCategoryId,
     createCategory,
-    updateCategory
+    updateCategory,
+    updateProjectCategories
 } from '../models/categories.js';
+import { getProjectDetails } from '../models/projects.js';
 import { body, validationResult } from 'express-validator';
 
 const categoryValidation = [
@@ -127,6 +130,57 @@ const processEditCategoryForm = async (req, res) => {
     }
 };
 
+const showAssignProjectCategoriesForm = async (req, res, next) => {
+    try {
+        const projectId = req.params.id;
+        const project = await getProjectDetails(projectId);
+
+        if (!project) {
+            const error = new Error('Project not found');
+            error.status = 404;
+            return next(error);
+        }
+
+        const allCategories = await getAllCategories();
+        const assignedCategories = await getCategoriesByProjectId(projectId);
+        const assignedCategoryIds = assignedCategories.map((cat) => Number(cat.category_id));
+
+        res.render('project-categories', {
+            title: `Manage Categories: ${project.title}`,
+            project,
+            allCategories,
+            assignedCategoryIds
+        });
+    } catch (err) {
+        next(err);
+    }
+};
+
+const processAssignProjectCategoriesForm = async (req, res) => {
+    const projectId = req.params.id;
+    const rawSelection = req.body.categoryIds;
+
+    const selectedArray = Array.isArray(rawSelection)
+        ? rawSelection
+        : rawSelection
+            ? [rawSelection]
+            : [];
+
+    const categoryIds = selectedArray
+        .map((id) => Number.parseInt(id, 10))
+        .filter((id) => Number.isInteger(id) && id > 0);
+
+    try {
+        await updateProjectCategories(projectId, categoryIds);
+        req.flash('success', 'Project categories updated successfully!');
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error updating project categories:', error);
+        req.flash('error', 'There was an error updating project categories.');
+        res.redirect(`/project/${projectId}/categories`);
+    }
+};
+
 export {
     showCategoriesPage,
     showCategoryDetailsPage,
@@ -134,5 +188,7 @@ export {
     processNewCategoryForm,
     showEditCategoryForm,
     processEditCategoryForm,
-    categoryValidation
+    categoryValidation,
+    showAssignProjectCategoriesForm,
+    processAssignProjectCategoriesForm
 };
