@@ -3,7 +3,6 @@ import { getProjectsByOrganizationId } from '../models/projects.js';
 import { body, validationResult } from 'express-validator';
 
 // Define validation and sanitization rules for organization form
-// Define validation rules for organization form
 const organizationValidation = [
     body('name')
         .trim()
@@ -37,7 +36,7 @@ const showOrganizationDetailsPage = async (req, res) => {
     const projects = await getProjectsByOrganizationId(organizationId);
     const title = 'Organization Details';
 
-    res.render('organization', {title, organizationDetails, projects});
+    res.render('organization', { title, organizationDetails, projects });
 };
 
 const showNewOrganizationForm = async (req, res) => {
@@ -45,14 +44,6 @@ const showNewOrganizationForm = async (req, res) => {
 
     res.render('new-organization', { title });
 };
-
-// const processNewOrganizationForm = async (req, res) => {
-//     const { name, description, contactEmail } = req.body;
-//     const logoFilename = 'placeholder-logo.png'; // Use the placeholder logo for all new organizations
-
-//     const organizationId = await createOrganization(name, description, contactEmail, logoFilename);
-//     res.redirect(`/organization/${organizationId}`);
-// };
 
 const processNewOrganizationForm = async (req, res) => {
     // Check for validation errors
@@ -106,6 +97,13 @@ const processEditOrganizationForm = async (req, res) => {
     res.redirect(`/organization/${organizationId}`);
 };
 
-
 // Export any controller functions
-export { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm };
+export {
+    showOrganizationsPage,
+    showOrganizationDetailsPage,
+    showNewOrganizationForm,
+    processNewOrganizationForm,
+    organizationValidation,
+    showEditOrganizationForm,
+    processEditOrganizationForm
+};
