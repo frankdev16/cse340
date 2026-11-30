@@ -22,12 +22,12 @@
                 <% } else { %>
                     <p>No service projects currently listed for this category.</p>
                     <% } %>
-                        <% } else { %>
-                            <p>Category not found.</p>
+
+                        <% if (user && user.role_name==='admin' ) { %>
+                            <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit Category</a></p>
                             <% } %>
-                <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit Category</a></p>
+                                <% } else { %>
+                                    <p>Category not found.</p>
+                                    <% } %>
     </main>
-    <% if (user && user.role_name==='admin' ) { %>
-        <p><a href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
-    <% } %>
     <%- include('partials/footer') %>
